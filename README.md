@@ -1,57 +1,40 @@
-AWS Auto Scaling & Load Balancer Deployment (Multi-AZ)
+# AWS Auto Scaling & Load Balancer Deployment (Multi-AZ)
 
- 📌 Overview
-Designed and deployed a highly available and scalable web infrastructure on AWS using Auto Scaling and Application Load Balancer (ALB) across multiple Availability Zones.
+Highly available, self-scaling web infrastructure on AWS, built and load-tested across multiple Availability Zones.
 
-🏗️ Architecture
-User → Application Load Balancer → Auto Scaling Group → EC2 Instances → VPC
+**Skills demonstrated:** Amazon VPC · EC2 · Application Load Balancer · Auto Scaling Groups · Launch Templates · CloudWatch metrics · Security Groups · Linux (Apache)
 
-⚙️ Key Implementation
+## Architecture
 
-- Built custom VPC (10.0.0.0/16) with public subnets across multiple AZs  
-- Configured Internet Gateway and route tables for public access  
-- Deployed Application Load Balancer (ALB) across Multi-AZ  
-- Created Target Group with HTTP health checks  
-- Implemented Launch Template with automated user-data bootstrap (Apache + Instance ID display)  
-- Configured Auto Scaling Group with CPU Target Tracking (50%)  
+```
+User → Application Load Balancer → Auto Scaling Group → EC2 instances (Multi-AZ) → Custom VPC
+```
 
- 🧪 Validation & Results
+## What I built
 
-- Simulated CPU load using stress-ng  
-- Verified automatic scale-out when CPU > 50%  
-- Confirmed automatic scale-in when load reduced  
-- Observed dynamic traffic distribution across healthy instances  
+- Custom VPC (`10.0.0.0/16`) with public subnets across multiple Availability Zones
+- Internet Gateway and route tables for public access
+- Application Load Balancer across multiple AZs with a target group using HTTP health checks
+- Launch Template with user-data bootstrap (Apache + instance ID display, so traffic distribution is visible)
+- Auto Scaling Group with CPU target-tracking policy (50%)
+- Security-group segmentation so EC2 instances only accept traffic from the load balancer
 
-🚀 Infrastructure Capabilities
+## Validation
 
-- High Availability (Multi-AZ design)  
-- Elastic scalability under real load conditions  
-- Secure security group segmentation (ALB → EC2 only)  
-- Automated provisioning via Launch Templates  
-- Production-style scaling policies and monitoring  
+- Simulated CPU load with `stress-ng` and verified automatic scale-out above 50% CPU
+- Confirmed automatic scale-in when load reduced
+- Observed traffic distributed only across healthy instances
 
- 📸 Screenshots
+## Troubleshooting highlights
 
-*(We will add screenshots next step)*
+- **Instances failing health checks** — traced to target-group port and security-group rules; corrected both.
+- **Auto Scaling not triggering** — adjusted the CPU threshold and verified the CloudWatch metrics driving the policy.
+- **Load balancer not routing** — fixed the listener configuration and target-group attachment.
 
-🎯 Outcome
+## Outcome
 
-Successfully built a resilient, scalable AWS infrastructure aligned with cloud engineering best practices.
+A resilient, elastic AWS architecture that scales with real load and recovers from unhealthy instances — the core pattern behind production web tiers on AWS.
 
-⚠️ Challenges & Solutions
+---
 
-- Faced issue with instances not passing health checks  
-  → Resolved by correcting target group port and security group rules  
-
-- Auto Scaling did not trigger initially  
-  → Adjusted CPU threshold and verified CloudWatch metrics  
-
-- Load Balancer not routing traffic properly  
-  → Fixed listener configuration and target group attachment  
-
-📚 What I Learned
-
-- How Auto Scaling reacts to real CPU load  
-- Importance of health checks in maintaining availability  
-- How ALB distributes traffic across multiple instances  
-- How to design highly available systems in AWS
+*Built by [Michael Onyekachukwu](https://github.com/Blazingteck) — Cloud Engineer (AWS) & Technical Support Specialist.*
